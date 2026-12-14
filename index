@@ -1,0 +1,606 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#091326">
+<meta name="description" content="מרכז למידה אינטראקטיבי לחינוך תעבורתי לכיתה י׳: סיכומים, מושגים, מבחן תרגול ומשחקים.">
+<title>חינוך תעבורתי | מרכז למידה והכנה למבחן</title>
+<style>
+:root{
+ --bg:#0a1224;--panel:#121f3b;--panel2:#192b4d;--line:#2d4268;
+ --gold:#f2c66d;--gold2:#ffe3a0;--text:#f4f6fb;--muted:#aab7d0;
+ --blue:#83bcff;--green:#54d6a0;--red:#ff777f;--shadow:0 18px 45px #0005
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+ margin:0;min-height:100vh;color:var(--text);font-family:Arial,"Segoe UI",sans-serif;line-height:1.68;
+ background:radial-gradient(ellipse at 12% 0%,#20365d 0,transparent 36%),
+ radial-gradient(ellipse at 92% 18%,#2a234b 0,transparent 30%),var(--bg)
+}
+button,input{font:inherit}
+button{cursor:pointer}
+button:focus-visible,input:focus-visible,summary:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.app{max-width:1180px;margin:auto;padding:20px}
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:15px;padding:8px 2px 20px}
+.brand{display:flex;align-items:center;gap:12px;min-width:0}
+.brand-mark{width:48px;height:48px;flex:0 0 48px;border-radius:16px;background:linear-gradient(145deg,#f6d88d,#b98232);display:grid;place-items:center;color:#18213a;font-size:25px;box-shadow:0 8px 24px #d4a34a33}
+.brand h1{font-size:19px;margin:0;line-height:1.3}
+.brand small{display:block;color:var(--muted);font-size:12px}
+.top-actions{display:flex;gap:8px;flex-wrap:wrap}
+.mini-btn,.back-btn{border:1px solid var(--line);background:#142342;color:var(--text);border-radius:12px;padding:9px 13px}
+.hero{position:relative;overflow:hidden;border:1px solid #40577d;border-radius:28px;padding:36px;background:linear-gradient(115deg,#1b3155ed,#17213ded 62%,#342b4bed);box-shadow:var(--shadow);margin-bottom:22px}
+.hero:after{content:"";position:absolute;width:280px;height:280px;border:1px solid #f2c66d30;border-radius:50%;left:-70px;top:-120px;box-shadow:0 0 0 28px #f2c66d09,0 0 0 58px #f2c66d08;pointer-events:none}
+.eyebrow,.topic-label{color:var(--gold);font-weight:bold;font-size:12px;letter-spacing:.35px}
+.hero h2{font-size:clamp(29px,5vw,48px);line-height:1.2;margin:8px 0 12px;max-width:760px}
+.hero h2 span{color:var(--gold)}
+.hero p{color:#c5d0e4;max-width:740px;margin:0 0 22px}
+.hero-meta{display:flex;gap:9px;flex-wrap:wrap}
+.pill{border:1px solid #ffffff25;background:#ffffff0c;border-radius:999px;padding:6px 12px;color:#e2e9f5;font-size:13px}
+.nav-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:20px 0 25px}
+.nav-card{border:1px solid var(--line);border-radius:20px;padding:20px;text-align:right;background:linear-gradient(145deg,#172746,#111d36);color:var(--text);min-height:145px;transition:.2s;box-shadow:0 8px 22px #0002}
+.nav-card:hover{transform:translateY(-4px);border-color:#d9b96f;box-shadow:0 14px 30px #0004}
+.nav-card .ico{font-size:27px;margin-bottom:8px}
+.nav-card strong{display:block;font-size:18px}
+.nav-card span{color:var(--muted);font-size:13px;display:block;margin-top:4px}
+.section{display:none;animation:fade .22s ease}
+.section.active{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:none}}
+.section-head{display:flex;justify-content:space-between;align-items:end;gap:12px;margin:12px 0 18px}
+.section-head h2{margin:0;font-size:27px}
+.section-head p{margin:4px 0 0;color:var(--muted)}
+.card{background:linear-gradient(145deg,#172746,#111d36);border:1px solid var(--line);border-radius:19px;padding:20px;box-shadow:0 8px 25px #0002;min-width:0}
+.card h3{margin:0 0 9px;color:var(--gold2);font-size:19px}
+.card p{color:#d1daea;margin:7px 0}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.topic-label{display:inline-block;margin-bottom:7px}
+.notice{color:var(--muted);font-size:13px}
+.home-note{margin:0 0 16px;border-color:#526b91;background:linear-gradient(120deg,#192e50,#13213d)}
+.home-note h3{margin-top:5px}
+.section-toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:10px 0 16px;padding:12px 15px;background:#111f3b;border:1px solid var(--line);border-radius:14px}
+.summary-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.summary-card{margin-bottom:0}
+.summary-card .short-summary{background:#101d36;border:1px solid #344c73;border-right:4px solid var(--gold);border-radius:13px;padding:13px 15px;margin:10px 0 14px}
+.summary-card .short-summary h4{margin:0 0 5px;color:var(--gold2)}
+.summary-card details{border:1px solid var(--line);border-radius:13px;background:#101d36;padding:12px 15px;margin-top:10px}
+.summary-card details summary{cursor:pointer;color:var(--blue);font-weight:bold;min-height:32px}
+.summary-card details[open] summary{margin-bottom:10px}
+.summary-card details p,.summary-card details li{color:#d1daea}
+.summary-card details h4{color:var(--gold2);margin:14px 0 5px}
+.fact-strip{border:1px solid #8c754c;background:#2a2740;border-radius:13px;padding:12px 14px;margin:12px 0;color:#e7e0cf}
+.resources{margin-top:16px}
+.resources ol{padding-right:22px;color:#d1daea}
+.resources li{margin:10px 0}
+.resources strong{color:#fff}
+.terms-tools{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 15px}
+.search{flex:1;min-width:190px;border:1px solid var(--line);background:#101c34;color:white;border-radius:12px;padding:12px}
+.term-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.term-card{cursor:pointer;min-height:135px;position:relative}
+.term-card .definition{display:none;color:#d5dfef}
+.term-card.open .definition{display:block}
+.term-card .tap{font-size:12px;color:var(--blue);margin-top:10px}
+.term-card.open .tap{display:none}
+.quiz-layout{display:grid;grid-template-columns:280px minmax(0,1fr);gap:16px}
+.quiz-list{display:grid;gap:10px;align-content:start}
+.quiz-choice{background:#142342;border:1px solid var(--line);color:white;border-radius:14px;padding:14px;text-align:right}
+.quiz-choice.active,.quiz-choice:hover{border-color:var(--gold);background:#263957}
+.quiz-choice small{display:block;color:var(--muted);margin-top:3px}
+.quiz-box{min-height:390px}
+.quiz-top{display:flex;justify-content:space-between;color:var(--muted);font-size:13px;gap:10px}
+.progress{height:8px;background:#091329;border-radius:10px;overflow:hidden;margin:12px 0 22px}
+.progress>span{display:block;height:100%;background:linear-gradient(90deg,#d6a64c,#ffe2a0);width:0;transition:.3s}
+.question{font-size:21px;line-height:1.5;margin:12px 0 20px}
+.answers{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.answer{border:1px solid #3a5076;background:#1a2d4e;color:#f3f6fc;border-radius:14px;padding:14px;text-align:right;min-height:58px;transition:.15s}
+.answer:hover:not(:disabled){border-color:var(--gold);background:#263c61}
+.answer:disabled{cursor:default;opacity:1}
+.answer.correct{border-color:var(--green);background:#164635}
+.answer.wrong{border-color:var(--red);background:#512b3a}
+.feedback{display:none;border-radius:14px;padding:15px;margin-top:17px}
+.feedback.show{display:block}
+.feedback.good{background:#123d32;border:1px solid #318b6b}
+.feedback.bad{background:#492632;border:1px solid #a74e5b}
+.feedback strong{font-size:17px}
+.feedback p{margin:7px 0 0;color:#e4ebf5}
+.quiz-actions{display:flex;justify-content:space-between;gap:10px;margin-top:18px;flex-wrap:wrap}
+.primary{background:linear-gradient(135deg,#f4d58b,#d6a34d);color:#18213a;border:0;border-radius:13px;padding:11px 20px;font-weight:bold}
+.primary:disabled{opacity:.45;cursor:not-allowed}
+.secondary{border:1px solid var(--line);background:#172746;color:white;border-radius:13px;padding:11px 17px}
+.result{text-align:center;padding:30px 10px}
+.score{font-size:56px;font-weight:bold;color:var(--gold);line-height:1.2}
+.result-stats{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin:15px}
+.stat{background:#0d1930;border:1px solid var(--line);padding:10px 16px;border-radius:12px}
+.game-tabs{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:15px}
+.game-tabs button{border:1px solid var(--line);background:#142342;color:white;padding:10px 14px;border-radius:12px}
+.game-tabs button.active{border-color:var(--gold);color:var(--gold2)}
+.match-prompt{border:1px solid #425b82;background:linear-gradient(135deg,#233b61,#172746);border-radius:17px;padding:20px;text-align:center;margin:12px 0 16px}
+.match-prompt small{display:block;color:var(--muted);font-size:12px;margin-bottom:5px}
+.match-prompt strong{font-size:24px;color:var(--gold2)}
+.match-options{display:grid;grid-template-columns:1fr;gap:10px}
+.match-option{background:#172746;border:1px solid #3a5076;border-radius:14px;padding:15px;color:white;text-align:right;line-height:1.5;min-height:62px;transition:.15s}
+.match-option:hover:not(:disabled){border-color:var(--gold);background:#263c61}
+.match-option:disabled{opacity:1}
+.match-option.good{border-color:var(--green);background:#164635}
+.match-option.bad{border-color:var(--red);background:#512b3a}
+.match-progress{display:flex;justify-content:space-between;color:var(--muted);font-size:13px;gap:10px}
+.footer{text-align:center;color:#8191ad;padding:28px 10px 10px;font-size:12px}
+.hidden{display:none!important}
+@media(max-width:850px){
+ .nav-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .quiz-layout{grid-template-columns:1fr}
+ .quiz-list{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .term-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .summary-grid{grid-template-columns:1fr}
+}
+@media(max-width:600px){
+ html,body{width:100%;max-width:100%;overflow-x:hidden}
+ body{font-size:16px;line-height:1.7}
+ .app{width:100%;max-width:100%;padding:12px 12px calc(20px + env(safe-area-inset-bottom))}
+ .topbar{align-items:center;flex-wrap:wrap;gap:10px;padding:6px 0 16px}
+ .brand{flex:1 1 210px;gap:9px}
+ .brand-mark{width:42px;height:42px;flex-basis:42px;border-radius:13px;font-size:22px}
+ .brand h1{font-size:17px}
+ .brand small{font-size:11px}
+ .top-actions{width:100%}
+ .mini-btn{width:100%;min-height:44px}
+ .hero{padding:23px 18px;margin-bottom:16px;border-radius:20px}
+ .hero h2{font-size:clamp(27px,7vw,34px);line-height:1.25}
+ .hero p{font-size:15px;line-height:1.7}
+ .pill{font-size:12px;padding:5px 9px}
+ .nav-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:14px 0 18px}
+ .nav-card{min-width:0;min-height:124px;padding:14px 12px;border-radius:16px}
+ .nav-card .ico{font-size:24px;margin-bottom:5px}
+ .nav-card strong{font-size:16px;line-height:1.35}
+ .nav-card span{font-size:12px;line-height:1.45;margin-top:5px}
+ .section-head{align-items:flex-start;flex-direction:column;gap:4px;margin:8px 0 14px}
+ .section-head h2{font-size:22px;line-height:1.35}
+ .section-head p{font-size:13px}
+ .card{padding:15px;border-radius:16px}
+ .card h3{font-size:18px;line-height:1.4}
+ .card p,.summary-card li{font-size:15px;line-height:1.75}
+ .cards{grid-template-columns:1fr;gap:10px}
+ .section-toolbar{align-items:stretch;flex-direction:column;gap:9px;padding:12px}
+ .back-btn{width:100%;min-height:44px}
+ .summary-grid,.term-grid{grid-template-columns:1fr;gap:10px}
+ .summary-card .short-summary{padding:12px}
+ .summary-card details{padding:12px}
+ .summary-card details summary{min-height:40px;display:flex;align-items:center}
+ .terms-tools{display:grid;grid-template-columns:1fr;gap:9px}
+ .search{width:100%;min-width:0;min-height:46px;font-size:16px}
+ .terms-tools button{width:100%;min-height:44px}
+ .term-card{min-height:0}
+ .quiz-list{grid-template-columns:1fr;gap:8px}
+ .quiz-choice{width:100%;min-height:50px;padding:12px;text-align:right;font-size:14px;line-height:1.45}
+ .quiz-box{min-height:0}
+ .quiz-top,.match-progress{flex-wrap:wrap;font-size:12px}
+ .question{font-size:19px;line-height:1.55;overflow-wrap:anywhere}
+ .answers{grid-template-columns:1fr;gap:8px}
+ .answer,.match-option{width:100%;min-height:52px;padding:13px;font-size:15px;line-height:1.55;overflow-wrap:anywhere}
+ .quiz-actions{gap:8px}
+ .quiz-actions>button{flex:1 1 130px;min-height:46px}
+ .feedback{padding:12px;line-height:1.6}
+ .result{padding:20px 4px}
+ .score{font-size:46px}
+ .result-stats{gap:8px}
+ .stat{flex:1 1 110px;padding:9px 10px;font-size:13px}
+ .game-tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ .game-tabs button{min-width:0;min-height:48px;padding:10px 8px;font-size:13px;line-height:1.4}
+ .match-prompt{padding:15px 12px}
+ .match-prompt strong{font-size:20px;overflow-wrap:anywhere}
+}
+@media(max-width:380px){
+ .app{padding-left:9px;padding-right:9px}
+ .nav-grid{grid-template-columns:1fr}
+ .nav-card{min-height:0;display:grid;grid-template-columns:34px minmax(0,1fr);column-gap:8px;align-items:center}
+ .nav-card .ico{grid-row:span 2;margin:0}
+ .brand{flex-basis:100%}
+ .quiz-actions>button{flex-basis:100%}
+}
+@media(hover:none) and (pointer:coarse){
+ .nav-card:hover{transform:none}
+ .nav-card,.quiz-choice,.answer,.match-option{transition:none}
+}
+
+
+/* שכבת עיצוב ותאורה מעודכנת — ללא שינוי בתוכן או בלוגיקה */
+:root{
+ --bg:#081326;
+ --panel:#111f3a;
+ --panel2:#192e50;
+ --line:rgba(132,166,218,.25);
+ --gold:#f4ca79;
+ --gold2:#ffe7b0;
+ --blue:#8dcaff;
+ --shadow:0 20px 48px rgba(0,5,18,.38);
+}
+body{
+ background:
+  radial-gradient(ellipse 42rem 30rem at 8% -8%,rgba(55,111,180,.27),transparent 72%),
+  radial-gradient(ellipse 38rem 30rem at 98% 12%,rgba(71,74,156,.22),transparent 70%),
+  radial-gradient(ellipse 42rem 28rem at 48% 108%,rgba(21,119,133,.13),transparent 72%),
+  linear-gradient(145deg,#081326 0%,#0b1730 48%,#0a1429 100%);
+ background-attachment:fixed;
+}
+.brand-mark{
+ background:linear-gradient(145deg,#ffe6aa 0%,#e7b95f 48%,#98713b 100%);
+ box-shadow:0 0 0 1px rgba(255,235,190,.25),0 8px 24px rgba(222,174,83,.2),0 0 34px rgba(244,202,121,.12);
+}
+.hero{
+ border-color:rgba(148,187,238,.34);
+ background:
+  radial-gradient(ellipse 28rem 19rem at 8% 8%,rgba(82,143,205,.23),transparent 72%),
+  radial-gradient(ellipse 25rem 18rem at 91% 100%,rgba(173,121,197,.17),transparent 72%),
+  linear-gradient(118deg,rgba(27,53,88,.97),rgba(17,34,62,.98) 58%,rgba(38,39,75,.97));
+ box-shadow:0 24px 60px rgba(0,5,18,.42),0 0 42px rgba(90,143,207,.09),inset 0 1px 0 rgba(255,255,255,.10);
+}
+.hero:before{
+ content:"";position:absolute;inset:0;pointer-events:none;z-index:0;
+ background:linear-gradient(112deg,transparent 22%,rgba(255,255,255,.035) 48%,transparent 74%);
+}
+.hero:after{border-color:rgba(244,202,121,.23);box-shadow:0 0 0 28px rgba(244,202,121,.045),0 0 0 58px rgba(244,202,121,.025),0 0 70px rgba(244,202,121,.06)}
+.hero>*{position:relative;z-index:1}
+.pill{
+ border-color:rgba(210,226,255,.19);
+ background:linear-gradient(135deg,rgba(255,255,255,.085),rgba(255,255,255,.025));
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.06);
+}
+.nav-card,.card{
+ border-color:rgba(132,166,218,.23);
+ background:
+  radial-gradient(ellipse at 100% 0%,rgba(95,145,205,.095),transparent 58%),
+  linear-gradient(145deg,rgba(24,44,75,.97),rgba(14,28,51,.98));
+ box-shadow:0 12px 30px rgba(0,5,18,.25),inset 0 1px 0 rgba(255,255,255,.055);
+}
+.nav-card{
+ position:relative;overflow:hidden;
+ transition:transform .22s ease,border-color .22s ease,box-shadow .22s ease,background .22s ease;
+}
+.nav-card:before{
+ content:"";position:absolute;inset:0 auto 0 0;width:3px;opacity:.65;
+ background:linear-gradient(180deg,transparent,var(--blue),var(--gold),transparent);
+}
+.nav-card:hover{
+ transform:translateY(-4px);
+ border-color:rgba(244,202,121,.62);
+ box-shadow:0 18px 38px rgba(0,5,18,.34),0 0 28px rgba(109,164,224,.12),inset 0 1px 0 rgba(255,255,255,.09);
+}
+.nav-card .ico{filter:drop-shadow(0 3px 10px rgba(141,202,255,.18))}
+.card h3{ text-shadow:0 1px 14px rgba(244,202,121,.08) }
+.home-note{
+ border-color:rgba(141,202,255,.35);
+ background:
+  radial-gradient(ellipse at 0% 0%,rgba(93,157,218,.17),transparent 60%),
+  linear-gradient(120deg,rgba(25,48,81,.98),rgba(15,31,56,.98));
+}
+.section-toolbar{
+ border-color:rgba(132,166,218,.23);
+ background:linear-gradient(115deg,rgba(19,39,68,.95),rgba(13,28,51,.97));
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.045),0 8px 24px rgba(0,5,18,.16);
+}
+.summary-card .short-summary,.summary-card details{
+ border-color:rgba(132,166,218,.24);
+ background:linear-gradient(135deg,rgba(12,28,51,.96),rgba(17,33,58,.96));
+}
+.search,.quiz-choice,.answer,.match-option,.stat,.game-tabs button{
+ border-color:rgba(132,166,218,.28);
+ background:linear-gradient(135deg,rgba(25,47,79,.97),rgba(15,31,56,.98));
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.04);
+}
+.search:focus{border-color:rgba(141,202,255,.8);box-shadow:0 0 0 3px rgba(141,202,255,.12)}
+.quiz-choice.active,.quiz-choice:hover,.answer:hover:not(:disabled),.match-option:hover:not(:disabled),.game-tabs button.active{
+ border-color:rgba(244,202,121,.72);
+ box-shadow:0 0 0 1px rgba(244,202,121,.10),0 8px 22px rgba(0,5,18,.20);
+}
+.primary{
+ background:linear-gradient(135deg,#ffe6a8 0%,#f0c36d 52%,#d49a45 100%);
+ box-shadow:0 7px 20px rgba(211,158,73,.19),inset 0 1px 0 rgba(255,255,255,.45);
+ transition:transform .18s ease,box-shadow .18s ease,filter .18s ease;
+}
+.primary:hover:not(:disabled){transform:translateY(-1px);filter:brightness(1.045);box-shadow:0 10px 25px rgba(211,158,73,.25),inset 0 1px 0 rgba(255,255,255,.5)}
+.secondary,.mini-btn,.back-btn{
+ border-color:rgba(132,166,218,.28);
+ background:linear-gradient(135deg,rgba(27,49,79,.96),rgba(17,34,60,.98));
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.05);
+}
+.progress{background:rgba(3,12,27,.78);box-shadow:inset 0 1px 3px rgba(0,0,0,.35)}
+.progress>span{background:linear-gradient(90deg,#6daee5,#b5d9ff 48%,#ffe0a0);box-shadow:0 0 13px rgba(141,202,255,.26)}
+.match-prompt{
+ border-color:rgba(141,202,255,.30);
+ background:radial-gradient(ellipse at 50% 0%,rgba(108,165,220,.2),transparent 70%),linear-gradient(135deg,#203b60,#142744);
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.07),0 10px 25px rgba(0,5,18,.18);
+}
+.footer{color:#91a5c4}
+:focus-visible{outline-color:var(--blue)}
+@media(max-width:600px){
+ body{background-attachment:scroll}
+ .hero{box-shadow:0 16px 34px rgba(0,5,18,.34),0 0 24px rgba(90,143,207,.07),inset 0 1px 0 rgba(255,255,255,.08)}
+ .nav-card:hover{transform:none}
+}
+@media(prefers-reduced-motion:reduce){
+ *,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}
+}
+
+</style>
+</head>
+<body>
+<div class="app">
+<header class="topbar">
+ <div class="brand">
+  <div class="brand-mark">🚦</div>
+  <div><h1>חינוך תעבורתי</h1><small>מרכז הלמידה וההכנה למבחן · כיתה י׳</small></div>
+ </div>
+ <div class="top-actions"><button class="mini-btn" onclick="goHome()">⌂ מסך הבית</button></div>
+</header>
+
+<main>
+<section id="home" class="section active">
+ <div class="hero">
+  <div class="eyebrow">לומדים נכון · נוהגים באחריות</div>
+  <h2>מבינים את הדרך.<br><span>מגיעים מוכנים למבחן.</span></h2>
+  <p>מרכז למידה אינטראקטיבי לחינוך תעבורתי. כל התוכן באתר מבוסס על שני המסמכים שהועלו: מיקוד הבחינה ומבחן התרגול בן 30 השאלות.</p>
+  <div class="hero-meta">
+   <span class="pill">4 תחומי לימוד</span><span class="pill">30 שאלות תרגול</span>
+   <span class="pill">30 מושגים</span><span class="pill">משחקי חזרה</span>
+  </div>
+ </div>
+ <div class="nav-grid">
+  <button class="nav-card" onclick="showSection('summary')"><div class="ico">📚</div><strong>סיכום החומר</strong><span>סיכום קצר ומורחב לפי נושאים</span></button>
+  <button class="nav-card" onclick="showSection('terms')"><div class="ico">🧠</div><strong>מושגים חשובים</strong><span>כרטיסיות עם חיפוש וחשיפת הגדרות</span></button>
+  <button class="nav-card" onclick="showSection('quizzes')"><div class="ico">✍️</div><strong>מבחנים וחידונים</strong><span>מבחן מלא או תרגול לפי נושא</span></button>
+  <button class="nav-card" onclick="showSection('games')"><div class="ico">🎮</div><strong>משחקי תרגול</strong><span>התאמת מושגים ונכון או לא נכון</span></button>
+ </div>
+ <div class="card home-note">
+  <span class="topic-label">חשוב לדעת</span>
+  <h3>החומר נבנה לפי מסמכי המקור בלבד</h3>
+  <p>מבחן התרגול כולל 30 שאלות אמריקאיות, ובקובץ המקורי התשובות הנכונות מודגשות. באתר התשובה נחשפת לאחר בחירתך, כדי לאפשר תרגול אמיתי.</p>
+  <p class="notice">במקומות שבהם המסמכים מציגים פרטים ממוקדים – למשל שעות ליווי, מהירויות וסימוני דרך – הם נשמרו כפי שנכתבו בהם. לא הוספתי פרטים חיצוניים.</p>
+ </div>
+ <div class="cards">
+  <div class="card"><span class="topic-label">שלב 1 · הבנה</span><h3>קודם לומדים את העקרונות</h3><p>עברו על ארבעת חלקי הסיכום, ובדקו שאתם מבינים את ההבדלים בין סוגי הדרכים, כללי הליווי וקבוצות התמרורים.</p></div>
+  <div class="card"><span class="topic-label">שלב 2 · תרגול</span><h3>אחר כך בודקים את עצמכם</h3><p>למדו את המושגים, פתרו את המבחן המלא ותרגלו שוב את הנושאים שבהם טעיתם.</p></div>
+ </div>
+</section>
+
+<section id="summary" class="section">
+ <div class="section-head"><div><h2>📚 סיכום החומר</h2><p>ארבעה חלקים מרכזיים לפי מסמך המיקוד</p></div></div>
+ <div id="summaryGrid" class="summary-grid"></div>
+ <div class="card resources">
+  <span class="topic-label">חלק נוסף במיקוד · למידה ותרגול באינטרנט</span>
+  <h3>מקורות שהוזכרו במסמך</h3>
+  <ol>
+   <li><strong>ספר הלימוד הרשמי:</strong> ״תורת החינוך התעבורתי לכיתות י׳״ – משרד החינוך. לפי המיקוד, הספר כולל 22 פרקי לימוד, הסברים, איורים ולוח תמרורים.</li>
+   <li><strong>מאגר השאלות הרשמי של החינוך התעבורתי:</strong> קובץ שאלות של אגף זהירות בדרכים לכיתות י׳, ובו גם שאלות בנושאים כגון לחץ חברתי ונהיגת צעירים.</li>
+   <li><strong>פורטל התלמידים – חינוך תעבורתי:</strong> עמוד מידע של משרד החינוך, שממנו ניתן להוריד את ״אפליקציית תלמידים״. לפי המיקוד, האפליקציה כוללת מודול עם יותר מ־750 שאלות לתרגול.</li>
+   <li><strong>אתר ״עברתי״ – תרגול תיאוריה:</strong> הוזכר כמקור לתרגול תמרורים לפי נושאים ולמבחני סימולציה.</li>
+   <li><strong>אתר ״מבחן״ – תרגול תיאוריה 2026:</strong> הוזכר כפלטפורמה חינמית ללא הרשמה לתרגול שאלות ממאגר משרד התחבורה.</li>
+  </ol>
+  <div class="fact-strip"><b>הערת מקור:</b> במסמך המיקוד מופיעים שמות המשאבים, אך לא מופיעות כתובות האינטרנט המלאות שלהם. לכן לא הוספתי קישורים שלא נמסרו בקובץ.</div>
+  <p><b>טיפ ללמידה מתוך המיקוד:</b> לפני המבחן מומלץ לעבור על קבוצות התמרורים, במיוחד תמרורי זכות קדימה ותמרורי איסור/חובה, ולפתור 2–3 מבחני תרגול ממאגר השאלות של משרד החינוך.</p>
+ </div>
+</section>
+
+<section id="terms" class="section">
+ <div class="section-head"><div><h2>🧠 מושגים חשובים</h2><p>לחצו על כרטיסייה כדי לחשוף את ההגדרה</p></div></div>
+ <div class="terms-tools">
+  <input id="termSearch" class="search" type="search" placeholder="חיפוש מושג או הגדרה..." oninput="renderTerms()" aria-label="חיפוש מושגים">
+  <button class="secondary" onclick="toggleAllTerms()">פתיחה / סגירה של כל המושגים</button>
+ </div>
+ <div id="termsGrid" class="term-grid"></div>
+</section>
+
+<section id="quizzes" class="section">
+ <div class="section-head"><div><h2>✍️ מבחנים וחידונים</h2><p>כל 30 שאלות המבחן, בנוסח המקורי ובחלוקה לפי ארבעת חלקיו</p></div></div>
+ <div class="quiz-layout">
+  <div id="quizList" class="quiz-list"></div>
+  <div id="quizPanel" class="card quiz-box">
+   <div class="result"><div class="score">30</div><h3>שאלות מחכות לכם</h3><p>בחרו מבחן מלא או אחד מחלקי החומר כדי להתחיל.</p></div>
+  </div>
+ </div>
+</section>
+
+<section id="games" class="section">
+ <div class="section-head"><div><h2>🎮 משחקי תרגול</h2><p>חזרה פעילה על מושגים ועקרונות מתוך חומר הלימוד</p></div></div>
+ <div class="game-tabs">
+  <button id="matchTab" class="active" onclick="setGame('match')">🧩 התאמת מושג</button>
+  <button id="tfTab" onclick="setGame('truefalse')">✅ נכון או לא נכון</button>
+ </div>
+ <div id="gamePanel" class="card quiz-box"></div>
+</section>
+</main>
+<footer class="footer">מרכז למידה בחינוך תעבורתי · מבוסס על מסמך המיקוד ומבחן התרגול שהועלו</footer>
+</div>
+
+<script>
+const QUESTIONS = [{"id": 1, "q": "מהו הגורם המרכזי והמשפיע ביותר ברוב המוחלט של תאונות הדרכים?", "a": ["תנאי מזג אוויר קשים וראות לקויה.", "תקלות טכניות במערכות הבלימה של הרכב.", "הגורם האנושי (התנהגות הנהג, הולך הרגל או הרוכב).", "תשתית כבישים לקויה והיעדר תמרורים."], "c": 2, "e": "במסמך המיקוד מוסבר שהמרחב התעבורתי כולל את האדם, הרכב והדרך, ושהגורם האנושי אחראי לרוב המוחלט של תאונות הדרכים.", "category": "human"}, {"id": 2, "q": "מדוע נהגים צעירים מעורבים בתאונות דרכים בשיעור גבוה יותר לעומת נהגים מנוסים?", "a": ["כי הרכבים שבהם הם נוהגים ישנים יותר.", "שילוב של חוסר ניסיון בזיהוי סכנות, ביטחון עצמי מופרז ונטייה לנטילת סיכונים.", "כי הראייה שלהם בלילה חלשה יותר משל מבוגרים.", "כי הם נוהגים בעיקר בשעות הבוקר העמוסות."], "c": 1, "e": "לפי המיקוד, נהגים צעירים מתמודדים עם חוסר ניסיון בזיהוי סכנות, ביטחון עצמי מופרז, נטייה לנטילת סיכונים והשפעה של לחץ חברתי.", "category": "human"}, {"id": 3, "q": "מהי \"תפיסת סיכונים\" (Hazard Perception) בהקשר של נהיגה?", "a": ["היכולת לבלום את הרכב במהירות מקסימלית בעת חירום.", "היכולת לזהות מבעוד מועד מצבים מסוכנים מתפתחים בכביש ולהגיב אליהם בזמן.", "היכרות בעל-פה עם כל תמרורי האזהרה בלוח התמרורים.", "היכולת להעריך את שווי הנזק הכספי במקרה של תאונה."], "c": 1, "e": "תפיסת סיכונים היא היכולת לזהות מראש מצבים מסוכנים שמתפתחים בכביש. הניסוח בשאלה מדגיש גם תגובה בזמן.", "category": "human"}, {"id": 4, "q": "כיצד משפיע לחץ חברתי של נוסעים צעירים ברכב על הנהג הצעיר?", "a": ["הנוסעים עוזרים לנהג לשמור על ערנות וריכוז בכביש.", "הנהג עלול לנהוג במהירות מופרזת, להפגין אומץ מיותר ולהסיח את דעתו מהכביש.", "הנהג נוטה לנהוג לאט מהרגיל מחשש לביקורת.", "אין ללחץ חברתי השפעה על אופן הנהיגה."], "c": 1, "e": "המיקוד מציין שלחץ חברתי הוא אחד הגורמים המשפיעים על נהגים צעירים. במבחן מתואר שהוא עלול להביא למהירות מופרזת, לאומץ מיותר ולהיסח דעת.", "category": "human"}, {"id": 5, "q": "מהי המשמעות של \"היסח דעת\" בנהיגה?", "a": ["רק שימוש בטלפון הנייד לצורך שליחת הודעות טקסט.", "כל פעולה המסיטה את העיניים, הידיים או המחשבה של הנהג ממשימת הנהיגה.", "נסיעה בכביש לא מוכר ללא מערכת ניווט.", "שיחה שקטה עם נוסע שיושב במושב האחורי."], "c": 1, "e": "הגדרת היסח דעת במיקוד כוללת כל פעולה המסיטה את העיניים, הידיים או המחשבה ממשימת הנהיגה.", "category": "human"}, {"id": 6, "q": "אם נהג מוריד את עיניו מהכביש למשך 2 שניות כדי לקרוא הודעה בטלפון במהירות של 90 קמ\"ש, איזה מרחק הוא עובר \"בעיניים עצומות\"?", "a": ["כ-10 מטרים.", "כ-25 מטרים.", "כ-50 מטרים.", "כ-100 מטרים."], "c": 2, "e": "המיקוד קובע שהורדת מבט למשך שתי שניות במהירות 90 קמ״ש משמעה נסיעה של כ־50 מטרים ללא מבט על הכביש.", "category": "human"}, {"id": 7, "q": "מהי השפעת האלכוהול על הנהג, אפילו בכמות קטנה?", "a": ["האלכוהול מחדד את החושים ומשפר את זמן התגובה.", "האלכוהול פוגע בשיקול הדעת, מאט את זמן התגובה ומצר את שדה הראייה.", "האלכוהול משפיע רק על נהגים מעל גיל 24.", "האלכוהול גורם לנהג לנהוג בזהירות יתר."], "c": 1, "e": "במיקוד מצוין שאלכוהול פוגע בשיקול הדעת, מאט את זמן התגובה ומצר את שדה הראייה.", "category": "human"}, {"id": 8, "q": "מהו רף האלכוהול המותר בחוק עבור \"נהג צעיר\" (מתחת לגיל 24) או \"נהג חדש\"?", "a": ["כמו לכל נהג רגיל – עד 240 מיקרוגרם בליטר אוויר נשוף.", "רף אפסי כמעט לחלוטין (עד 50 מיקרוגרם) – משמעותו בפועל איסור מוחלט לשתות אלכוהול לפני נהיגה.", "מותר לשתות כוס בירה אחת או כוס יין אחת לפני הנהיגה.", "מותר לשתות רק אם יושב לידו מלווה מנוסה."], "c": 1, "e": "לפי שני המסמכים, לנהג צעיר (מתחת לגיל 24) או לנהג חדש חל רף כמעט אפסי של עד 50 מיקרוגרם בליטר אוויר נשוף; בפועל מצוין שאין לשתות לפני נהיגה.", "category": "human"}, {"id": 9, "q": "מהו משך תקופת ה\"ליווי\" הכוללת הנדרשת מנהג חדש צעיר (מתחת לגיל 24)?", "a": ["3 חודשים (יום ולילה).", "6 חודשים (3 חודשים ראשונים ליווי מלא יום ולילה, ו-3 חודשים נוספים ליווי בלילה בלבד).", "שנה שלמה (12 חודשים).", "חודשיים בלבד, בתנאי שצבר 30 שעות נהיגה."], "c": 1, "e": "תקופת הליווי הכוללת היא שישה חודשים: שלושה חודשים ראשונים ביום ובלילה, ולאחריהם שלושה חודשים בלילה בלבד.", "category": "licensing"}, {"id": 10, "q": "מהן שעות הלילה שבהן חלה חובת ליווי בתקופת הליווי השנייה (3 החודשים האחרונים)?", "a": ["משעה 19:00 בערב עד 07:00 בבוקר.", "משעה 21:00 בערב עד 06:00 בבוקר.", "משעה 23:00 בלילה עד 05:00 בבוקר.", "משעה 20:00 בערב עד 06:00 בבוקר."], "c": 1, "e": "שעות חובת הליווי בלילה בתקופה השנייה הן 21:00 עד 06:00.", "category": "licensing"}, {"id": 11, "q": "כמה שעות נהיגה לפחות חייב נהג חדש צעיר לצבור יחד עם מלווה כדי לקבל רישיון נהיגה קבוע?", "a": ["20 שעות (10 ביום ו-10 בלילה).", "30 שעות (15 ביום ו-15 בלילה).", "50 שעות (20 שעות בדרך עירונית, 15 בדרך שאינה עירונית, ו-15 בשעות הלילה).", "אין חובת מינימום של שעות, העיקר שיעברו 6 חודשים."], "c": 2, "e": "במבחן מצוינת חובת צבירה של לפחות 50 שעות: 20 שעות בדרך עירונית, 15 בדרך שאינה עירונית ו־15 בשעות הלילה.", "category": "licensing"}, {"id": 12, "q": "כמה נוסעים רשאי להסיע \"נהג חדש\" שטרם מלאו לו 21 שנים, כאשר לא יושב לידו מלווה כשיר?", "a": ["נוסע אחד בלבד (במושב שלידו).", "עד 2 נוסעים בלבד.", "כמספר המקומות הרשום ברישיון הרכב.", "3 נוסעים בשעות היום, ונוסע אחד בלילה."], "c": 1, "e": "לפי המיקוד והמבחן, נהג חדש שטרם מלאו לו 21 שנים רשאי להסיע עד שני נוסעים בלבד ללא מלווה כשיר לצדו.", "category": "licensing"}, {"id": 13, "q": "מהו הגיל המינימלי המותר בחוק לרכיבה על אופניים חשמליים או קורקינט חשמלי?", "a": ["גיל 14.", "גיל 15.", "גיל 16 (ובתנאי שהרוכב עבר מבחן תיאוריה רגיל או מבחן ייעודי לרכיבה).", "גיל 17."], "c": 2, "e": "המיקוד והמבחן מציינים גיל מינימלי 16 לרכיבה, לאחר מעבר מבחן תיאוריה רגיל או מבחן ייעודי לרכיבה.", "category": "licensing"}, {"id": 14, "q": "היכן מותר לרכוב על אופניים חשמליים או קורקינט חשמלי כשאין שביל אופניים מוסדר?", "a": ["על המדרכה, במהירות איטית של עד 10 קמ\"ש.", "בכביש (בצמוד לשפתו הימנית), תוך ציות לחוקי התנועה.", "במעבר חצייה תוך כדי רכיבה מהירה.", "בדרך מהירה, בשול הימני."], "c": 1, "e": "בהיעדר שביל אופניים מוסדר, לפי שאלת התרגול יש לרכוב בכביש, בצמוד לשפתו הימנית ותוך ציות לחוקי התנועה. המיקוד מדגיש שאין לרכוב על המדרכה.", "category": "licensing"}, {"id": 15, "q": "מהו החוק לגבי חבישת קסדה והרכבת נוסע נוסף על אופניים חשמליים או קורקינט חשמלי?", "a": ["חובת קסדה חלה רק על רוכבים מתחת לגיל 18, ומותר להרכיב חבר מאחור.", "חובה לחבוש קסדה (עם מחזיר אור) בכל גיל, ואסור להרכיב אדם נוסף (למעט ילד מתחת לגיל 8 במושב ייעודי באופניים).", "מותר לרכוב ללא קסדה בתוך העיר, ואסור להרכיב נוסע נוסף.", "חובה לחבוש קסדה רק בשעות הלילה."], "c": 1, "e": "במבחן מצוינת חובת קסדה עם מחזיר אור בכל גיל, ואיסור הרכבת אדם נוסף, למעט ילד מתחת לגיל 8 במושב ייעודי באופניים.", "category": "licensing"}, {"id": 16, "q": "לאיזה סוג רכב מיועד רישיון נהיגה דרגה B?", "a": ["לאופנוע עד 500 סמ\"ק ולטרקטור.", "לרכב מנועי פרטי ומסחרי שמשקלו הכולל המותר הוא עד 3,500 ק\"ג (עד 8 נוסעים מלבד הנהג).", "למשאית כבדה מעל 12 טון.", "לאוטובוס ציבורי ומונית."], "c": 1, "e": "רישיון דרגה B מיועד לרכב מנועי פרטי ומסחרי שמשקלו הכולל המותר עד 3,500 ק״ג, ועד שמונה נוסעים מלבד הנהג.", "category": "licensing"}, {"id": 17, "q": "מהי המהירות המרבית המותרת בדרך עירונית (בתוך שטח בנוי), אם לא הוצב תמרור המורה אחרת?", "a": ["40 קמ\"ש.", "50 קמ\"ש.", "60 קמ\"ש.", "70 קמ\"ש."], "c": 1, "e": "המהירות המרבית בדרך עירונית היא 50 קמ״ש, אלא אם תמרור מורה אחרת.", "category": "roads"}, {"id": 18, "q": "מהי המהירות המרבית המותרת בדרך שאינה עירונית (ללא שטח הפרדה בנוי), אם לא הוצב תמרור המורה אחרת?", "a": ["70 קמ\"ש.", "80 קמ\"ש.", "90 קמ\"ש.", "100 קמ\"ש."], "c": 1, "e": "המהירות המרבית בדרך שאינה עירונית ללא שטח הפרדה בנוי היא 80 קמ״ש, אלא אם תמרור מורה אחרת.", "category": "roads"}, {"id": 19, "q": "מהי המהירות המרבית המותרת בדרך מהירה, אם לא הוצב תמרור המורה אחרת?", "a": ["90 קמ\"ש.", "100 קמ\"ש.", "110 קמ\"ש.", "120 קמ\"ש."], "c": 2, "e": "המהירות המרבית בדרך מהירה היא 110 קמ״ש, אלא אם תמרור מורה אחרת.", "category": "roads"}, {"id": 20, "q": "למי אסורה הכניסה לדרך מהירה?", "a": ["לרכב פרטי ורכב מסחרי קל.", "לאוטובוסים ומוניות.", "להולכי רגל, אופניים, עגלות, טרקטורים ורכב איטי שאינו מסוגל או מורשה לנוע במהירות של 55 קמ\"ש לפחות.", "לנהגים חדשים בתקופת הליווי."], "c": 2, "e": "במסמכים מצוין שדרך מהירה אסורה להולכי רגל, אופניים, עגלות, טרקטורים ורכב איטי שאינו מסוגל או מורשה לנוע במהירות של 55 קמ״ש לפחות.", "category": "roads"}, {"id": 21, "q": "מהו סדר הציות הנכון להוראות בדרך (מהגורם החזק ביותר לגורם החלש ביותר)?", "a": ["רמזור -> שוטר -> תמרור -> חוקי התנועה.", "שוטר -> רמזור -> תמרור -> חוקי התנועה הרגילים.", "תמרור -> שוטר -> רמזור -> חוקי התנועה.", "חוקי התנועה -> תמרור -> רמזור -> שוטר."], "c": 1, "e": "סדר הציות במיקוד הוא: שוטר או פקח תנועה מוסמך, רמזור, תמרור, ולבסוף חוקי התנועה הרגילים.", "category": "roads"}, {"id": 22, "q": "הגעת לצומת שבו הרמזור מהבהב באור צהוב (או שאינו פועל), ומוצב בו תמרור \"עצור\". כיצד עליך לנהוג?", "a": ["להאט ולהמשיך בנסיעה, כי אין רמזור פעיל.", "לציית לתמרור \"עצור\" – לעצור עצירה מוחלטת ולתת זכות קדימה.", "לתת זכות קדימה רק לרכב הבא מימין, מבלי לעצור.", "להפעיל אורות מצוקה ולחצות את הצומת במהירות."], "c": 1, "e": "כאשר הרמזור מהבהב בצהוב או אינו פועל ומוצב תמרור עצור, יש לציית לתמרור: לעצור עצירה מוחלטת ולתת זכות קדימה.", "category": "roads"}, {"id": 23, "q": "הגעת לצומת לא מתומרר (אין שוטר, אין רמזור ואין תמרורי זכות קדימה). למי עליך לתת זכות קדימה?", "a": ["לרכב הבא משמאל.", "לרכב הבא מימין (וכאשר פונים שמאלה – גם לרכב הבא ממול).", "לרכב הגדול או המהיר יותר.", "לרכב שנוסע בדרך הרחבה יותר."], "c": 1, "e": "בצומת לא מתומרר נותנים זכות קדימה לרכב הבא מימין; בפנייה שמאלה נותנים זכות קדימה גם לרכב הבא ממול.", "category": "roads"}, {"id": 24, "q": "מהי הצורה הגיאומטרית של רוב \"תמרורי האזהרה\" ומה תפקידם?", "a": ["עיגול כחול – מציין חובה לבצע פעולה מסוימת.", "משולש שווה-צלעות עם מסגרת אדומה – מתריע על סכנה קרובה בדרך ומחייב האטה וערנות.", "מלבן ירוק – מכוון לדרך מהירה.", "מתומן אדום – מחייב עצירה מוחלטת."], "c": 1, "e": "רוב תמרורי האזהרה הם משולשים שווי־צלעות עם מסגרת אדומה, ומתריעים על סכנה קרובה תוך דרישה להאטה ולערנות.", "category": "signs"}, {"id": 25, "q": "מהו ההבדל העיקרי בין תמרור עגול עם מסגרת אדומה לבין תמרור עגול שכולו כחול?", "a": ["עיגול עם מסגרת אדומה מציין איסור או הגבלה (למשל: אין כניסה), ועיגול כחול מציין חובה (למשל: סע ישר).", "עיגול עם מסגרת אדומה מיועד לרכב פרטי, ועיגול כחול מיועד לתחבורה ציבורית.", "עיגול עם מסגרת אדומה הוא המלצה בלבד, ועיגול כחול הוא חובה.", "אין הבדל, שניהם תמרורי מודיעין."], "c": 0, "e": "תמרור עגול עם מסגרת אדומה מציין איסור או הגבלה; תמרור עגול כחול מלא מציין חובה.", "category": "signs"}, {"id": 26, "q": "מה מחייב תמרור בצורת מתומן אדום שעליו מצוירת כף יד לבנה (תמרור 302 – \"עצור\")?", "a": ["להאט בלבד, ולעצור רק אם יש תנועה חוצה.", "לעצור עצירה מוחלטת במקום שבו רואים את התנועה החוצה (או לפני קו העצירה), ולתת זכות קדימה.", "לעצור למשך 5 שניות לפחות, גם אם הכביש ריק לחלוטין.", "לתת זכות קדימה להולכי רגל בלבד."], "c": 1, "e": "תמרור 302 הוא מתומן אדום מסוג ״עצור״: עוצרים עצירה מוחלטת במקום שבו רואים את התנועה החוצה או לפני קו העצירה, ונותנים זכות קדימה.", "category": "signs"}, {"id": 27, "q": "מה מחייב תמרור בצורת משולש הפוך עם מסגרת אדומה (תמרור 301 – \"תן זכות קדימה\")?", "a": ["לעצור עצירה מוחלטת בכל מקרה.", "להאט, ובמידת הצורך לעצור, כדי לתת זכות קדימה לתנועה בדרך החוצה.", "לאפשר לרכב שמאחוריך לעקוף אותך.", "להמשיך בנסיעה רגילה, כי לך יש זכות קדימה."], "c": 1, "e": "תמרור 301 הוא משולש הפוך מסוג ״תן זכות קדימה״: מאטים, ובמידת הצורך עוצרים, כדי לתת זכות קדימה לתנועה בדרך החוצה.", "category": "signs"}, {"id": 28, "q": "מה משמעותו של \"קו הפרדה רצוף\" (פס לבן רצוף) המסומן על פני הכביש?", "a": ["מותר לחצות אותו רק לצורך עקיפת רכב איטי.", "אסור לחצות אותו או לנסוע משמאלו (למעט במקרים חריגים של עקיפת מכשול או על פי הוראת שוטר).", "מותר לחצות אותו רק בשעות הלילה כשהכביש פנוי.", "הקו מסמן שוליים שמותר לחנות עליהם."], "c": 1, "e": "קו הפרדה רצוף אסור לחצייה או לנסיעה משמאלו, למעט החריגים המצוינים בשאלה: עקיפת מכשול או הוראת שוטר.", "category": "signs"}, {"id": 29, "q": "מה משמעות סימון אבני שפה הצבועות לסירוגין באדום-לבן?", "a": ["מותרת עצירה לצורך העלאת והורדת נוסעים בלבד.", "אסורה כל עצירה או חניה של רכב (אלא אם הדבר דרוש למילוי הוראת כל דין, כמו פקק או רמזור).", "מותרת חניה בתשלום בשעות היום.", "תחנת אוטובוס ציבורי."], "c": 1, "e": "אבני שפה אדום־לבן מסמנות איסור עצירה וחניה, למעט מצב שבו הדבר נדרש למילוי הוראת דין, כגון פקק או רמזור.", "category": "signs"}, {"id": 30, "q": "מה חובתו של נהג המתקרב למעבר חצייה להולכי רגל?", "a": ["לצפור להולכי הרגל כדי שיזדרזו לחצות.", "להאט את מהירות הנסיעה, ולאפשר להולכי רגל שחוצים או עומדים על המדרכה ועומדים לחצות – להשלים את החצייה בבטחה.", "לעצור רק אם הולך הרגל כבר נמצא באמצע הכביש.", "להמשיך במהירות רגילה כדי לא לעכב את התנועה מאחור."], "c": 1, "e": "מתקרבים למעבר חצייה במהירות מואטת ומאפשרים להולכי רגל שחוצים או עומדים על המדרכה ומתכוונים לחצות להשלים את החצייה בבטחה.", "category": "signs"}];
+const CATEGORIES = [{"id": "human", "title": "הגורם האנושי, נהגים צעירים ולחץ חברתי", "description": "שאלות 1–8", "start": 1, "end": 8}, {"id": "licensing", "title": "רישוי מדורג, נהג חדש וכלים חשמליים", "description": "שאלות 9–16", "start": 9, "end": 16}, {"id": "roads", "title": "סוגי דרכים, מהירויות ושפת התעבורה", "description": "שאלות 17–23", "start": 17, "end": 23}, {"id": "signs", "title": "תמרורים וסימנים על פני הדרך", "description": "שאלות 24–30", "start": 24, "end": 30}];
+const SUMMARY = [{"title": "המרחב התעבורתי והגורם האנושי", "tag": "יסודות התעבורה", "short": "הכביש הוא מערכת המורכבת משלושה גורמים: האדם (נהג, הולך רגל ורוכב), הרכב והדרך (תשתית ומזג אוויר). לפי המיקוד, הגורם האנושי אחראי לרוב המוחלט של תאונות הדרכים.", "long": "\n<h4>שלושת מרכיבי המרחב התעבורתי</h4>\n<ul>\n<li><b>האדם:</b> נהג, הולך רגל או רוכב.</li>\n<li><b>הרכב:</b> כלי הרכב המשתתף בתנועה.</li>\n<li><b>הדרך:</b> התשתית ותנאי מזג האוויר.</li>\n</ul>\n<p>הגורם האנושי הוא הגורם המרכזי והמשפיע ביותר ברוב המוחלט של תאונות הדרכים, ולכן להתנהגות משתמשי הדרך יש חשיבות רבה.</p>\n<h4>נהגים צעירים ותפיסת סיכונים</h4>\n<p>נהגים צעירים מעורבים יותר בתאונות בגלל שילוב של חוסר ניסיון בזיהוי סכנות, ביטחון עצמי מופרז, נטייה לנטילת סיכונים והשפעה של לחץ חברתי.</p>\n<p><b>תפיסת סיכונים</b> היא היכולת לזהות מבעוד מועד מצבים מסוכנים שמתפתחים בכביש ולהגיב אליהם בזמן.</p>\n<h4>לחץ חברתי</h4>\n<p>נוסעים צעירים עלולים להשפיע על הנהג הצעיר ולגרום לו לנהוג במהירות מופרזת, להפגין אומץ מיותר או להסיח את דעתו מהכביש.</p>\n"}, {"title": "הסכנות המרכזיות בקרב צעירים", "tag": "היסח דעת ואלכוהול", "short": "היסח דעת הוא כל פעולה שמסיטה את העיניים, הידיים או המחשבה מהכביש. אלכוהול פוגע בשיקול הדעת, מאט את זמן התגובה ומצר את שדה הראייה.", "long": "\n<h4>היסח דעת</h4>\n<p>היסח דעת אינו מוגבל רק לשימוש בטלפון. כל פעולה המסיטה את העיניים, הידיים או המחשבה של הנהג ממשימת הנהיגה עלולה להסיח את דעתו, למשל שימוש בטלפון או שיחה סוערת ברכב.</p>\n<div class=\"fact-strip\"><b>נתון שחשוב לזכור:</b> במהירות 90 קמ״ש, הורדת מבט מהכביש למשך שתי שניות משמעה נסיעה של כ־50 מטרים בלי להסתכל על הדרך.</div>\n<h4>אלכוהול ונהיגה</h4>\n<p>אצל נהג צעיר (עד גיל 24) או נהג חדש, רף האלכוהול המותר כמעט אפסי: עד 50 מיקרוגרם בליטר אוויר נשוף. המיקוד מדגיש שמשמעות הדבר בפועל היא שאין לשתות אלכוהול לפני נהיגה.</p>\n<p>אלכוהול פוגע בשיקול הדעת, מאט את זמן התגובה ומצר את שדה הראייה, אפילו בכמות קטנה.</p>\n"}, {"title": "רישוי מדורג, נהג חדש וכלים חשמליים", "tag": "רישיון, ליווי ורכיבה", "short": "נהג חדש צעיר נדרש לתקופת ליווי של שישה חודשים ולצבירת לפחות 50 שעות נהיגה עם מלווה. רכיבה על אופניים או קורקינט חשמליים מותרת מגיל 16, בכפוף לתנאים המפורטים במיקוד.", "long": "\n<h4>תקופת הליווי</h4>\n<ul>\n<li><b>משך התקופה:</b> שישה חודשים.</li>\n<li><b>שלושת החודשים הראשונים:</b> ליווי ביום ובלילה.</li>\n<li><b>שלושת החודשים הנוספים:</b> ליווי בלילה בלבד, בין 21:00 ל־06:00.</li>\n<li><b>שעות נהיגה עם מלווה:</b> לפחות 50 שעות – 20 שעות בדרך עירונית, 15 שעות בדרך שאינה עירונית ו־15 שעות בשעות הלילה.</li>\n</ul>\n<h4>הגבלת נוסעים</h4>\n<p>נהג חדש שטרם מלאו לו 21 שנים רשאי להסיע עד שני נוסעים בלבד, אלא אם יושב לצדו מלווה כשיר.</p>\n<h4>אופניים חשמליים וקורקינט חשמלי</h4>\n<ul>\n<li>מותר לרכוב מגיל 16 ומעלה, לאחר מעבר מבחן תיאוריה רגיל או מבחן ייעודי לרכיבה.</li>\n<li>חובה לחבוש קסדה עם מחזיר אור בכל גיל.</li>\n<li>אסור להרכיב אדם נוסף, למעט ילד מתחת לגיל 8 במושב ייעודי באופניים.</li>\n<li>אסור לרכוב על המדרכה. רוכבים בשביל אופניים, ואם אין שביל מוסדר – בכביש, בצמוד לשפתו הימנית ותוך ציות לחוקי התנועה.</li>\n</ul>\n<h4>רישיון נהיגה דרגה B</h4>\n<p>מיועד לרכב מנועי פרטי ומסחרי שמשקלו הכולל המותר עד 3,500 ק״ג, ועד שמונה נוסעים מלבד הנהג. לפי המיקוד, מותר להתחיל ללמוד בגיל 16 וחצי ולהיבחן בטסט מגיל 16 שנים ותשעה חודשים.</p>\n"}, {"title": "סוגי דרכים, מהירויות ושפת התעבורה", "tag": "הדרך וכללי הציות", "short": "המהירות המרבית המצוינת במיקוד היא 50 קמ״ש בדרך עירונית, 80 קמ״ש בדרך שאינה עירונית ללא שטח הפרדה בנוי (90 קמ״ש עם שטח הפרדה בנוי), ו־110 קמ״ש בדרך מהירה – אלא אם תמרור מורה אחרת.", "long": "\n<h4>סוגי דרכים ומהירויות</h4>\n<ul>\n<li><b>דרך עירונית:</b> בתוך שטח בנוי, המסומן בתמרור כניסה לשטח בנוי. המהירות המרבית היא 50 קמ״ש, אלא אם צוין אחרת בתמרור.</li>\n<li><b>דרך שאינה עירונית:</b> מחוץ לשטח בנוי. המהירות המרבית היא 80 קמ״ש, או 90 קמ״ש בדרך עם שטח הפרדה בנוי, אלא אם צוין אחרת בתמרור.</li>\n<li><b>דרך מהירה:</b> מסומנת בתמרור כחול ייעודי. המהירות המרבית היא 110 קמ״ש, אלא אם צוין אחרת בתמרור.</li>\n</ul>\n<p>לפי מסמך התרגול, הכניסה לדרך מהירה אסורה להולכי רגל, אופניים, עגלות, טרקטורים ורכב איטי שאינו מסוגל או מורשה לנוע במהירות של 55 קמ״ש לפחות.</p>\n<h4>סדר הציות להוראות בדרך</h4>\n<ol>\n<li>שוטר או פקח תנועה מוסמך.</li>\n<li>רמזור.</li>\n<li>תמרור.</li>\n<li>חוקי התנועה הרגילים, כגון זכות קדימה מימין.</li>\n</ol>\n<h4>זכות קדימה בצומת</h4>\n<p>בצומת לא מתומרר נותנים זכות קדימה לרכב הבא מימין. כאשר פונים שמאלה, נותנים זכות קדימה גם לרכב הבא ממול. אם רמזור מהבהב בצהוב או אינו פועל ומוצב תמרור עצור, יש לציית לתמרור העצור.</p>\n"}, {"title": "תמרורים וסימנים על פני הדרך", "tag": "צורות, צבעים וסימונים", "short": "תמרורי אזהרה הם לרוב משולשים עם מסגרת אדומה. עיגול עם מסגרת אדומה מסמן איסור או הגבלה, עיגול כחול מסמן חובה, ותמרורי זכות קדימה כוללים בין היתר את ״תן זכות קדימה״ ואת ״עצור״.", "long": "\n<h4>קבוצות התמרורים העיקריות</h4>\n<ul>\n<li><b>תמרורי אזהרה:</b> משולש עם מסגרת אדומה. מתריעים על סכנה קרובה, כגון עקומה חדה, מעבר חצייה או כביש חלק, ודורשים האטה וערנות.</li>\n<li><b>תמרורי הוריה:</b> עיגול עם מסגרת אדומה מציין איסור או הגבלה; עיגול כחול מלא מציין חובה.</li>\n<li><b>תמרורי זכות קדימה:</b> משולש הפוך – ״תן זכות קדימה״; מתומן אדום – ״עצור ותן זכות קדימה״; מעוין צהוב – דרך בעלת זכות קדימה.</li>\n<li><b>תמרורי מודיעין והכוונה:</b> צורות מרובעות או מלבניות המספקות מידע על נתיבים, חניה, תחנות אוטובוס והכוונה ליעדים.</li>\n</ul>\n<h4>תמרורים שחשוב להכיר</h4>\n<p><b>תמרור 302 – עצור:</b> מתומן אדום. מחייב עצירה מוחלטת במקום שבו רואים את התנועה החוצה או לפני קו העצירה, ומתן זכות קדימה.</p>\n<p><b>תמרור 301 – תן זכות קדימה:</b> משולש הפוך עם מסגרת אדומה. מחייב להאט, ובמידת הצורך לעצור, כדי לתת זכות קדימה לתנועה בדרך החוצה.</p>\n<h4>סימונים על פני הדרך ואבני שפה</h4>\n<ul>\n<li><b>קו הפרדה רצוף:</b> אסור לחצות אותו או לנסוע משמאלו, למעט החריגים המצוינים בחומר: עקיפת מכשול או הוראת שוטר.</li>\n<li><b>קו מקוטע:</b> מותר לעבור אותו בזהירות.</li>\n<li><b>מעבר חצייה:</b> נהג מתקרב אליו בהאטה ומאפשר להולכי רגל שחוצים או מתכוונים לחצות להשלים את החצייה בבטחה.</li>\n<li><b>אבני שפה אדום־לבן:</b> אסורה עצירה וחניה.</li>\n<li><b>אבני שפה כחול־לבן:</b> חניה בתשלום או לפי הסדר.</li>\n</ul>\n"}];
+const TERMS = [["המרחב התעבורתי", "מערכת הכוללת שלושה גורמים: האדם (נהג, הולך רגל ורוכב), הרכב והדרך (תשתית ומזג אוויר)."], ["הגורם האנושי", "התנהגות הנהג, הולך הרגל או הרוכב; לפי המיקוד, הוא אחראי לרוב המוחלט של תאונות הדרכים."], ["תפיסת סיכונים", "היכולת לזהות מבעוד מועד מצבים מסוכנים המתפתחים בכביש ולהגיב אליהם בזמן."], ["לחץ חברתי", "השפעת הנוסעים על הנהג הצעיר, העלולה לגרום למהירות מופרזת, להפגנת אומץ מיותר או להיסח דעת."], ["היסח דעת", "כל פעולה המסיטה את העיניים, הידיים או המחשבה של הנהג ממשימת הנהיגה."], ["נהג צעיר", "נהג שמתחת לגיל 24, כפי שמוגדר בהקשר רף האלכוהול במסמכים."], ["נהג חדש צעיר", "נהג חדש צעיר שמתחת לגיל 24, שעליו חלות דרישות הליווי המפורטות במיקוד ובמבחן."], ["תקופת ליווי", "תקופה של שישה חודשים: שלושה חודשים ראשונים ליווי ביום ובלילה, ושלושה חודשים נוספים ליווי בלילה בלבד."], ["ליווי בלילה", "חובת ליווי בתקופה השנייה בין השעות 21:00 ל־06:00."], ["שעות נהיגה עם מלווה", "לפחות 50 שעות: 20 בדרך עירונית, 15 בדרך שאינה עירונית ו־15 בשעות הלילה."], ["הגבלת נוסעים", "נהג חדש שטרם מלאו לו 21 שנים רשאי להסיע עד שני נוסעים ללא מלווה כשיר לצדו."], ["רף אלכוהול", "אצל נהג צעיר מתחת לגיל 24 או נהג חדש: עד 50 מיקרוגרם בליטר אוויר נשוף; המסמך מדגיש שבפועל אין לשתות לפני נהיגה."], ["כלים חשמליים", "אופניים חשמליים וקורקינט חשמלי; הרכיבה מותרת מגיל 16 ומעלה לאחר מעבר מבחן תיאוריה או מבחן ייעודי."], ["חובת קסדה", "לפי המבחן, חובה לחבוש קסדה עם מחזיר אור בכל גיל ברכיבה על אופניים חשמליים או קורקינט חשמלי."], ["רישיון דרגה B", "רישיון לרכב מנועי פרטי ומסחרי שמשקלו הכולל המותר עד 3,500 ק״ג, ועד שמונה נוסעים מלבד הנהג."], ["דרך עירונית", "דרך בתוך שטח בנוי, המסומנת בתמרור כניסה לשטח בנוי; המהירות המרבית במיקוד היא 50 קמ״ש, אלא אם צוין אחרת."], ["דרך שאינה עירונית", "דרך מחוץ לשטח בנוי; המהירות המרבית במיקוד היא 80 קמ״ש, או 90 קמ״ש בדרך עם שטח הפרדה בנוי."], ["דרך מהירה", "דרך המסומנת בתמרור כחול ייעודי; המהירות המרבית במיקוד היא 110 קמ״ש, אלא אם צוין אחרת."], ["סדר הציות", "שוטר או פקח תנועה מוסמך, אחריו רמזור, אחריו תמרור, ולבסוף חוקי התנועה הרגילים."], ["תמרורי אזהרה", "לרוב משולשים עם מסגרת אדומה, המתריעים על סכנה קרובה ודורשים האטה וערנות."], ["תמרורי הוריה", "תמרור עגול עם מסגרת אדומה מציין איסור או הגבלה; תמרור עגול כחול מלא מציין חובה."], ["תמרור 302 – עצור", "תמרור בצורת מתומן אדום; מחייב עצירה מוחלטת ומתן זכות קדימה."], ["תמרור 301 – תן זכות קדימה", "תמרור בצורת משולש הפוך עם מסגרת אדומה; מחייב להאט, ובמידת הצורך לעצור, כדי לתת זכות קדימה לתנועה בדרך החוצה."], ["תמרורי זכות קדימה", "קבוצה הכוללת בין היתר משולש הפוך (תן זכות קדימה), מתומן אדום (עצור) ומעוין צהוב (דרך בעלת זכות קדימה)."], ["תמרורי מודיעין והכוונה", "תמרורים מרובעים או מלבניים המספקים מידע על נתיבים, חניה, תחנות אוטובוס והכוונה ליעדים."], ["קו הפרדה רצוף", "קו לבן רצוף שאסור לחצות או לנסוע משמאלו, למעט חריגים שצוינו בחומר."], ["קו הפרדה מקוטע", "קו המאפשר לעבור בזהירות, לפי המיקוד."], ["אבני שפה אדום־לבן", "סימון שמשמעותו איסור עצירה וחניה."], ["אבני שפה כחול־לבן", "סימון חניה בתשלום או לפי הסדר."], ["מעבר חצייה", "מקום שבו הנהג צריך להאט ולאפשר להולכי רגל שחוצים או מתכוונים לחצות להשלים את החצייה בבטחה."]];
+const TF_ITEMS = [["המרחב התעבורתי כולל את האדם, הרכב והדרך.", true, "המיקוד מונה את שלושת הגורמים האלה."], ["לפי המיקוד, הגורם האנושי אחראי לרוב המוחלט של תאונות הדרכים.", true, "זהו אחד העקרונות המרכזיים בפתיחת המיקוד."], ["תפיסת סיכונים היא היכולת לזהות סכנות מתפתחות בכביש מבעוד מועד ולהגיב בזמן.", true, "זו ההגדרה שמופיעה בשאלת התרגול ובהסבר על נהגים צעירים."], ["לחץ חברתי של נוסעים צעירים אינו יכול להשפיע על הנהג.", false, "המיקוד מציין שלחץ חברתי משפיע על נהגים צעירים."], ["היסח דעת כולל רק שליחת הודעות בטלפון.", false, "ההגדרה כוללת כל פעולה המסיטה את העיניים, הידיים או המחשבה מהנהיגה."], ["שתי שניות של הורדת מבט במהירות 90 קמ״ש הן כ־50 מטרים של נסיעה.", true, "זהו הנתון שמופיע במיקוד."], ["לפי המיקוד, אלכוהול מאט את זמן התגובה ועלול לפגוע בשיקול הדעת.", true, "המיקוד מציין גם צמצום של שדה הראייה."], ["תקופת הליווי הכוללת היא שישה חודשים.", true, "שלושה חודשים ליווי מלא ושלושה חודשים נוספים ליווי בלילה."], ["בתקופת הליווי השנייה חובת הליווי היא בין 21:00 ל־06:00.", true, "אלה השעות המופיעות במיקוד ובמבחן."], ["נהג חדש שטרם מלאו לו 21 רשאי להסיע עד שני נוסעים ללא מלווה כשיר לצדו.", true, "כך מצוין במיקוד ובשאלת התרגול."], ["מותר לרכוב על אופניים חשמליים מגיל 14 לפי מסמכי הלימוד.", false, "הגיל המינימלי שמצוין במסמכים הוא 16, לאחר מעבר מבחן מתאים."], ["לפי המבחן, חלה חובת קסדה עם מחזיר אור בכל גיל.", true, "זו התשובה המודגשת בשאלת הקסדה."], ["דרך עירונית היא דרך שבה המהירות המרבית במיקוד היא 50 קמ״ש, אלא אם צוין אחרת.", true, "כך מופיע בסעיף סוגי הדרכים."], ["המהירות המרבית בדרך שאינה עירונית ללא שטח הפרדה בנוי היא 90 קמ״ש.", false, "המיקוד מציין 80 קמ״ש; 90 קמ״ש בדרך עם שטח הפרדה בנוי."], ["המהירות המרבית בדרך מהירה במיקוד היא 110 קמ״ש, אלא אם צוין אחרת.", true, "זו המהירות שמופיעה בסעיף דרך מהירה."], ["סדר הציות מתחיל בחוקי התנועה הרגילים, אחריהם תמרורים ולבסוף שוטר.", false, "הסדר הוא שוטר, רמזור, תמרור, ואז חוקי התנועה הרגילים."], ["תמרור אזהרה הוא לרוב משולש עם מסגרת אדומה.", true, "כך מוגדרים תמרורי האזהרה במיקוד."], ["עיגול כחול מלא מציין חובה, ועיגול עם מסגרת אדומה מציין איסור או הגבלה.", true, "זהו ההבדל שמופיע במיקוד ובשאלת התרגול."], ["תמרור 302 הוא תמרור ״תן זכות קדימה״ בצורת משולש הפוך.", false, "תמרור 302 הוא ״עצור״; תמרור 301 הוא ״תן זכות קדימה״."], ["קו הפרדה מקוטע מאפשר לעבור בזהירות.", true, "כך מצוין בסעיף סימנים על פני הדרך."], ["אבני שפה אדום־לבן מציינות חניה בתשלום.", false, "אדום־לבן מציין איסור עצירה וחניה; כחול־לבן מציין חניה בתשלום או לפי הסדר."], ["בצומת לא מתומרר נותנים זכות קדימה לרכב הבא מימין.", true, "בפנייה שמאלה נותנים זכות קדימה גם לרכב הבא ממול."], ["נהג המתקרב למעבר חצייה צריך להאט ולאפשר להולכי רגל להשלים חצייה בבטחה.", true, "זו החובה המתוארת בשאלה 30 במבחן."]];
+
+const $ = id => document.getElementById(id);
+let allTermsOpen = false;
+let activeQuiz = null;
+let quizRound = [];
+let quizIndex = 0;
+let quizScore = 0;
+let quizAnswered = false;
+let gameMode = 'match';
+let matchRound = [];
+let matchIndex = 0;
+let matchScore = 0;
+let matchAnswered = false;
+let tfRound = [];
+let tfIndex = 0;
+let tfScore = 0;
+let tfAnswered = false;
+
+function shuffle(items){
+ const a = [...items];
+ for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}
+ return a;
+}
+function showSection(id){
+ document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));
+ $(id).classList.add('active');
+ window.scrollTo({top:0,behavior:'smooth'});
+ if(id==='quizzes') renderQuizList();
+ if(id==='games') renderGame();
+}
+function goHome(){showSection('home')}
+
+function renderSummary(){
+ $('summaryGrid').innerHTML = SUMMARY.map((s,i)=>`
+ <article class="card summary-card">
+  <span class="topic-label">חלק ${i+1} · ${s.tag}</span>
+  <h3>${s.title}</h3>
+  <div class="short-summary"><h4>סיכום קצר</h4><p>${s.short}</p></div>
+  <details><summary>פתיחת הסיכום המורחב</summary>${s.long}</details>
+ </article>`).join('');
+}
+
+function renderTerms(){
+ const query=($('termSearch').value||'').trim().toLocaleLowerCase('he');
+ const found=TERMS.map((t,i)=>({t,i})).filter(x=>!query||x.t[0].toLocaleLowerCase('he').includes(query)||x.t[1].toLocaleLowerCase('he').includes(query));
+ $('termsGrid').innerHTML=found.map(x=>`
+ <article class="card term-card ${allTermsOpen?'open':''}" tabindex="0" role="button" aria-expanded="${allTermsOpen}" onclick="toggleTerm(this)" onkeydown="termKey(event,this)">
+  <span class="topic-label">מושג ${x.i+1}</span><h3>${x.t[0]}</h3>
+  <div class="definition">${x.t[1]}</div><div class="tap">לחצו לחשיפת ההגדרה ←</div>
+ </article>`).join('')||'<div class="card">לא נמצאו מושגים מתאימים.</div>';
+}
+function toggleTerm(card){card.classList.toggle('open');card.setAttribute('aria-expanded',card.classList.contains('open'))}
+function termKey(event,card){if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleTerm(card)}}
+function toggleAllTerms(){
+ allTermsOpen=!allTermsOpen;
+ document.querySelectorAll('#termsGrid .term-card').forEach(c=>{c.classList.toggle('open',allTermsOpen);c.setAttribute('aria-expanded',allTermsOpen)});
+}
+
+function renderQuizList(){
+ const best=readScores();
+ const buttons=[{id:'all',title:'מבחן מלא',description:'כל 30 השאלות מכל חלקי החומר',count:30},...CATEGORIES.map(c=>({id:c.id,title:c.title,description:c.description,count:QUESTIONS.filter(q=>q.category===c.id).length}))];
+ $('quizList').innerHTML=buttons.map((b,i)=>`
+ <button class="quiz-choice ${activeQuiz===b.id?'active':''}" onclick="startQuiz('${b.id}')">
+  <b>${i===0?'★ ':''}${b.title}</b><small>${b.count} שאלות · ${b.description}</small>
+ </button>`).join('');
+}
+function readScores(){try{return JSON.parse(localStorage.getItem('trafficEduScores')||'{}')||{}}catch(e){return {}}}
+function saveBest(key,score){const data=readScores();data[key]=Math.max(data[key]||0,score);try{localStorage.setItem('trafficEduScores',JSON.stringify(data))}catch(e){}return data[key]||score}
+function startQuiz(id){
+ activeQuiz=id;
+ const source=id==='all'?QUESTIONS:QUESTIONS.filter(q=>q.category===id);
+ quizRound=shuffle(source).map(raw=>{
+  const choices=shuffle(raw.a.map((text,index)=>({text,correct:index===raw.c})));
+  return {...raw,choices,correct:choices.findIndex(c=>c.correct)};
+ });
+ quizIndex=0;quizScore=0;quizAnswered=false;
+ renderQuizList();renderQuizQuestion();
+}
+function quizTitle(){
+ if(activeQuiz==='all')return 'מבחן מלא · 30 שאלות';
+ return CATEGORIES.find(c=>c.id===activeQuiz)?.title||'תרגול';
+}
+function renderQuizQuestion(){
+ const q=quizRound[quizIndex];quizAnswered=false;
+ $('quizPanel').innerHTML=`
+ <div class="quiz-top"><span>${quizTitle()}</span><span>שאלה ${quizIndex+1} מתוך ${quizRound.length}</span></div>
+ <div class="progress"><span style="width:${quizIndex/quizRound.length*100}%"></span></div>
+ <div class="topic-label">בחרו את התשובה המתאימה ביותר</div>
+ <div class="question">${q.q}</div>
+ <div class="answers">${q.choices.map((c,i)=>`<button class="answer" onclick="answerQuiz(${i})">${['א','ב','ג','ד'][i]}. ${c.text}</button>`).join('')}</div>
+ <div id="quizFeedback" class="feedback"></div>
+ <div class="quiz-actions"><button class="secondary" onclick="quitQuiz()">יציאה מהמבחן</button><button id="quizNext" class="primary" disabled onclick="nextQuestion()">${quizIndex===quizRound.length-1?'לתוצאות':'לשאלה הבאה ←'}</button></div>`;
+}
+function answerQuiz(choice){
+ if(quizAnswered)return;
+ quizAnswered=true;
+ const q=quizRound[quizIndex],ok=choice===q.correct;
+ if(ok)quizScore++;
+ const buttons=[...$('quizPanel').querySelectorAll('.answer')];
+ buttons.forEach((b,i)=>{b.disabled=true;if(i===q.correct)b.classList.add('correct');if(i===choice&&!ok)b.classList.add('wrong')});
+ const f=$('quizFeedback');
+ f.className='feedback show '+(ok?'good':'bad');
+ f.innerHTML=`<strong>${ok?'✓ תשובה נכונה!':'✕ תשובה לא נכונה'}</strong><p><b>התשובה הנכונה: ${q.choices[q.correct].text}</b></p><p>${q.e}</p>`;
+ $('quizNext').disabled=false;
+}
+function nextQuestion(){if(!quizAnswered)return;if(quizIndex<quizRound.length-1){quizIndex++;renderQuizQuestion()}else showQuizResult()}
+function showQuizResult(){
+ const score=Math.round(quizScore/quizRound.length*100);
+ const best=saveBest(activeQuiz,score);
+ const msg=score===100?'מצוין! עניתם נכון על כל השאלות.':score>=80?'כל הכבוד! שליטה טובה מאוד בחומר.':score>=60?'עבודה טובה. כדאי לחזור על הנושאים שבהם טעיתם.':'מומלץ לעבור שוב על הסיכומים ולנסות פעם נוספת.';
+ $('quizPanel').innerHTML=`<div class="result"><div class="topic-label">סיום · ${quizTitle()}</div><div class="score">${score}%</div><h3>סיימתם את התרגול</h3><p>${msg}</p><div class="result-stats"><div class="stat">נכונות: <b>${quizScore}</b></div><div class="stat">שגויות: <b>${quizRound.length-quizScore}</b></div><div class="stat">שיא אישי: <b>${best}%</b></div></div><div class="quiz-actions" style="justify-content:center"><button class="primary" onclick="startQuiz('${activeQuiz}')">תרגול חוזר</button><button class="secondary" onclick="quitQuiz()">בחירת מבחן אחר</button></div></div>`;
+}
+function quitQuiz(){activeQuiz=null;renderQuizList();$('quizPanel').innerHTML='<div class="result"><h3>בחרו מבחן או נושא לתרגול</h3><p>אפשר להתחיל במבחן המלא או להתמקד באחד מארבעת חלקי החומר.</p></div>';}
+
+function setGame(mode){
+ gameMode=mode;
+ $('matchTab').classList.toggle('active',mode==='match');
+ $('tfTab').classList.toggle('active',mode==='truefalse');
+ if(mode==='match')startMatch();else startTrueFalse();
+ renderGame();
+}
+function renderGame(){if(gameMode==='match')renderMatch();else renderTF()}
+function startMatch(){
+ const chosen=shuffle(TERMS.map((t,i)=>i)).slice(0,10);
+ matchRound=chosen.map(idx=>{
+  const wrong=shuffle(TERMS.map((t,i)=>i).filter(i=>i!==idx)).slice(0,3);
+  const options=shuffle([idx,...wrong]);
+  return {term:TERMS[idx][0],definition:TERMS[idx][1],options,correct:options.indexOf(idx)};
+ });
+ matchIndex=0;matchScore=0;matchAnswered=false;
+}
+function renderMatch(){
+ if(matchIndex>=matchRound.length){
+  $('gamePanel').innerHTML=`<div class="result"><div class="score">${Math.round(matchScore/matchRound.length*100)}%</div><h3>סיימתם את משחק ההתאמה!</h3><p>${matchScore} התאמות נכונות מתוך ${matchRound.length}</p><button class="primary" onclick="startMatch();renderMatch()">סיבוב חדש</button></div>`;return;
+ }
+ const q=matchRound[matchIndex];matchAnswered=false;
+ $('gamePanel').innerHTML=`
+ <div class="match-progress"><span>התאמת מושג להגדרה</span><span>שאלה ${matchIndex+1} מתוך ${matchRound.length} · ניקוד ${matchScore}</span></div>
+ <div class="progress"><span style="width:${matchIndex/matchRound.length*100}%"></span></div>
+ <div class="match-prompt"><small>איזו הגדרה מתאימה למושג?</small><strong>${q.term}</strong></div>
+ <div class="match-options">${q.options.map((idx,i)=>`<button class="match-option" onclick="answerMatch(${i})">${['א','ב','ג','ד'][i]}. ${TERMS[idx][1]}</button>`).join('')}</div>
+ <div id="matchFeedback" class="feedback"></div>
+ <div class="quiz-actions"><button class="secondary" onclick="startMatch();renderMatch()">התחלה מחדש</button><button id="matchNext" class="primary" disabled onclick="nextMatch()">${matchIndex===matchRound.length-1?'לתוצאות':'הבא ←'}</button></div>`;
+}
+function answerMatch(choice){
+ if(matchAnswered)return;matchAnswered=true;
+ const q=matchRound[matchIndex],ok=choice===q.correct;if(ok)matchScore++;
+ const buttons=[...$('gamePanel').querySelectorAll('.match-option')];
+ buttons.forEach((b,i)=>{b.disabled=true;if(i===q.correct)b.classList.add('good');if(i===choice&&!ok)b.classList.add('bad')});
+ const f=$('matchFeedback');f.className='feedback show '+(ok?'good':'bad');
+ f.innerHTML=`<strong>${ok?'✓ התאמה נכונה!':'✕ לא הפעם'}</strong><p>${ok?'':`ההגדרה הנכונה: ${q.definition}`}</p>`;
+ $('matchNext').disabled=false;
+}
+function nextMatch(){if(!matchAnswered)return;matchIndex++;renderMatch()}
+
+function startTrueFalse(){tfRound=shuffle(TF_ITEMS).slice(0,12);tfIndex=0;tfScore=0;tfAnswered=false}
+function renderTF(){
+ if(tfIndex>=tfRound.length){
+  $('gamePanel').innerHTML=`<div class="result"><div class="score">${Math.round(tfScore/tfRound.length*100)}%</div><h3>סיימתם את משחק נכון או לא נכון!</h3><p>${tfScore} תשובות נכונות מתוך ${tfRound.length}</p><button class="primary" onclick="startTrueFalse();renderTF()">שחקו שוב</button></div>`;return;
+ }
+ const t=tfRound[tfIndex];tfAnswered=false;
+ $('gamePanel').innerHTML=`
+ <div class="quiz-top"><span>נכון או לא נכון</span><span>שאלה ${tfIndex+1} מתוך ${tfRound.length}</span></div>
+ <div class="progress"><span style="width:${tfIndex/tfRound.length*100}%"></span></div>
+ <div class="question">${t[0]}</div>
+ <div class="answers"><button class="answer" onclick="answerTF(true)">נכון ✓</button><button class="answer" onclick="answerTF(false)">לא נכון ✕</button></div>
+ <div id="tfFeedback" class="feedback"></div>
+ <div class="quiz-actions"><span class="notice">ניקוד: ${tfScore}</span><button id="tfNext" class="primary" disabled onclick="nextTF()">${tfIndex===tfRound.length-1?'לתוצאות':'הבא ←'}</button></div>`;
+}
+function answerTF(value){
+ if(tfAnswered)return;tfAnswered=true;
+ const t=tfRound[tfIndex],ok=value===t[1];if(ok)tfScore++;
+ $('gamePanel').querySelectorAll('.answer').forEach(b=>b.disabled=true);
+ const f=$('tfFeedback');f.className='feedback show '+(ok?'good':'bad');
+ f.innerHTML=`<strong>${ok?'✓ תשובה נכונה!':'✕ תשובה לא נכונה'}</strong><p>${t[2]}</p>`;
+ $('tfNext').disabled=false;
+}
+function nextTF(){if(!tfAnswered)return;tfIndex++;renderTF()}
+
+renderSummary();
+renderTerms();
+renderQuizList();
+startMatch();
+renderMatch();
+</script>
+</body>
+</html>
